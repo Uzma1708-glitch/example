@@ -133,3 +133,35 @@ body {
     position: sticky;
     top: 0;
 }
+/* ============================= */
+/* EDA Charts Styling */
+/* ============================= */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.chart-card:hover {
+    transform: translateY(-4px);
+}
+
+.chart-card img {
+    width: 100%;
+    max-width: 500px;
+    height: 320px;
+    object-fit: contain;
+    border-radius: 6px;
+}

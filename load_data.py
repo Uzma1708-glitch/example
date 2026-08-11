@@ -1,6 +1,5 @@
 import os
 import pandas as pd
-from pandas import isna
 
 DATA_PATH = r"C:\Users\uzma8\PycharmProjects\PythonProject1\placement_predict_50k Dataset (3)(in).csv"
 
@@ -13,12 +12,11 @@ def load_data(path: str = DATA_PATH) -> pd.DataFrame:
     return df
 
 
-def get_data_summary(path: str = DATA_PATH) -> dict:
-    df = load_data(path)
+def get_data_summary(df: pd.DataFrame) -> dict:
 
     summary = {
         "n_rows": df.shape[0],
-        "n_columns": df.shape[1],
+        "n_cols": df.shape[1],
         "columns": list(df.columns),
         "dtypes": {
             col: str(dtype)
