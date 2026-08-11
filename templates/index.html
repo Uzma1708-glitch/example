@@ -12,6 +12,7 @@
 </header>
 
 <div class="layout">
+
     <!-- Left panel -->
     <nav class="sidebar">
         <ul>
@@ -21,13 +22,21 @@
                     Data Loading
                 </a>
             </li>
+
+            <li>
+                <a href="{{ url_for('eda_page') }}"
+                   class="menu-item {% if active == 'eda' %}active{% endif %}">
+                    EDA
+                </a>
+            </li>
+
             <li class="menu-item disabled">Preprocessing (coming soon)</li>
             <li class="menu-item disabled">Model Training (coming soon)</li>
             <li class="menu-item disabled">Prediction (coming soon)</li>
         </ul>
     </nav>
 
-    <!-- Main content -->
+    <!-- Main Content -->
     <main class="content">
 
         {% if active == 'none' %}
@@ -35,24 +44,42 @@
         {% endif %}
 
         {% if active == 'data-loading' %}
+
             <h2>Data Loading</h2>
 
             {% if error %}
-                <div class="error">{{ error }}</div>
+                <div class="error">
+                    {{ error }}
+                </div>
             {% endif %}
 
             {% if summary %}
+
                 <table class="summary-table">
-                    <tr><td>Rows</td><td>{{ summary.n_rows }}</td></tr>
-                    <tr><td>Columns</td><td>{{ summary.n_cols }}</td></tr>
+                    <tr>
+                        <td>Rows</td>
+                        <td>{{ summary.n_rows }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Columns</td>
+                        <td>{{ summary.n_cols }}</td>
+                    </tr>
                 </table>
 
                 <h3>Column Info</h3>
+
                 <div class="table-wrapper">
                     <table class="data-table">
+
                         <thead>
-                            <tr><th>Column</th><th>Dtype</th><th>Missing Values</th></tr>
+                            <tr>
+                                <th>Column</th>
+                                <th>Dtype</th>
+                                <th>Missing Values</th>
+                            </tr>
                         </thead>
+
                         <tbody>
                         {% for col in summary.columns %}
                             <tr>
@@ -62,34 +89,44 @@
                             </tr>
                         {% endfor %}
                         </tbody>
+
                     </table>
                 </div>
 
-                <h3>Preview (first 10 rows)</h3>
+                <h3>Preview (First 10 Rows)</h3>
+
                 <div class="table-wrapper">
+
                     <table class="data-table">
+
                         <thead>
                             <tr>
-                            {% for col in summary.columns %}
-                                <th>{{ col }}</th>
-                            {% endfor %}
+                                {% for col in summary.columns %}
+                                    <th>{{ col }}</th>
+                                {% endfor %}
                             </tr>
                         </thead>
+
                         <tbody>
-                        {% for row in summary.preview %}
-                            <tr>
-                            {% for col in summary.columns %}
-                                <td>{{ row[col] }}</td>
+                            {% for row in summary.preview %}
+                                <tr>
+                                    {% for col in summary.columns %}
+                                        <td>{{ row[col] }}</td>
+                                    {% endfor %}
+                                </tr>
                             {% endfor %}
-                            </tr>
-                        {% endfor %}
                         </tbody>
+
                     </table>
+
                 </div>
+
             {% endif %}
+
         {% endif %}
 
     </main>
+
 </div>
 
 </body>
